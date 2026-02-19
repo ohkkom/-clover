@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Clover</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Pretendard',sans-serif;
+  background:linear-gradient(135deg,#c8f2e1,#f5f8ff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.card{
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.6);
+  border-radius:30px;
+  padding:40px;
+  width:90%;
+  max-width:380px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,0.15);
+}
+.clover{
+  font-size:80px;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0);}
+}
+input{
+  margin-top:20px;
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+}
+.button{
+  margin-top:25px;
+  padding:14px;
+  border-radius:25px;
+  background:linear-gradient(90deg,#4CAF50,#7ee6a2);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+.loading{
+  display:none;
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="clover">🍀</div>
+  <h2>당신의 이름을 알려주세요</h2>
+  <input type="text" id="nameInput" placeholder="이름 입력">
+  <div class="button" onclick="startApp()">행운 받기</div>
+  <div class="loading" id="loadingText">행운을 준비하는 중...</div>
+</div>
+
+<script>
+function startApp(){
+  const name=document.getElementById("nameInput").value;
+  if(!name) return;
+  localStorage.setItem("userName",name);
+  document.getElementById("loadingText").style.display="block";
+  setTimeout(()=>{
+    window.location.href="main.html";
+  },1500);
+}
+</script>
+
+</body>
+</html>
